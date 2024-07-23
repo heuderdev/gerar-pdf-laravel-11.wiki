@@ -1,0 +1,32 @@
+- [ ]  Criar um projeto com Laravel na versão 11
+    - [ ]  `composer create-project laravel/laravel PDFBuilder --prefer-dist`
+- [ ]  Instalar e configurar o arquivo API do Laravel
+    - [ ]  `php artisan install:api`
+- [ ]  Criar os controllers de POST e DONWLOADS
+    - [ ]  `php artisan make:controller PostController`
+    - [ ]  `php artisan make:controller DonwloadController`
+- [ ]  Criar as tabelas de posts e downloads
+    - [ ]  `php artisan make:model Post`
+    - [ ]  `php artisan make:model Donwload`
+- [ ]  Migretion
+    - [ ]  **`php artisan make:migration create_posts_table`**
+    - [ ]  **`php artisan make:migration create_donwloads_table`**
+- [ ]  Popular as tabela de posts para simular nossa geração de PDF
+    - [ ]  Factory
+        - [ ]  `php artisan make:factory PostFactory --model=Post`
+    - [ ]  Seeders
+        - [ ]  `php artisan make:seeder PostSeeder`
+- [ ]  Criar o Job para gerar nosso PDF
+    - [ ]  [Exemplo](https://github.com/heuderdev/gerar-pdf-laravel-11/blob/main/app/Jobs/PDFGenerator.php)
+    - [ ]  `php artisan make:job PDFGenerator`
+- [ ]  Instalar o pacote de UUID para gerar nomes únicos dos PDFs.
+    - [ ]  [UUID](https://github.com/ramsey/uuid)
+    - [ ]  `composer require ramsey/uuid`
+- [ ]  Pacote para lidar com a geração do PDF
+    - [ ]  [DOMPDF](https://github.com/dompdf/dompdf)
+    - [ ]  `composer require dompdf/dompdf`
+- [ ]  Job
+    - [ ]  `php artisan queue:flush`
+    - [ ]  `php artisan queue:work`
+
+**`php artisan storage:link`**
